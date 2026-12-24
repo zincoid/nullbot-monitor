@@ -1,4 +1,4 @@
-# NullMonitor
+# NullBot Monitor
 
 ## 2026.3.15 - v1.0.0 - backend v1.4.1+
 

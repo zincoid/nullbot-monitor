@@ -1,5 +1,6 @@
 {
-  "name": "NullMonitor",
+  "name": "nullbot-monitor",
+  "productName": "NullBot Monitor",
   "version": "1.0.0",
   "private": true,
   "scripts": {

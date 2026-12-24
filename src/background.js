@@ -1,5 +1,20 @@
 import { app, BrowserWindow, ipcMain, screen } from 'electron';
 import path from 'path';
+import fs from 'fs';
+
+// Read the existing profile when the new product name has no settings yet.
+if (!app.commandLine.hasSwitch('user-data-dir')) {
+  const userData = app.getPath('userData');
+  if (!fs.existsSync(path.join(userData, 'Local Storage'))) {
+    const legacyProfile = ['NullMonitor', 'nullbot-monitor']
+      .map(name => path.join(app.getPath('appData'), name))
+      .find(profile => fs.existsSync(path.join(profile, 'Local Storage')));
+    if (legacyProfile) app.setPath('userData', legacyProfile);
+  }
+}
+
+if (process.platform === 'win32') app.setAppUserModelId('com.zincoid.nullbot.monitor');
+
 
 // 开发环境下启用热重载
 if (process.env.NODE_ENV === 'development') {
